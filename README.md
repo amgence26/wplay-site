@@ -1,18 +1,25 @@
 # wplay-site
 
-The public pages for WristPlay: the support page (`index.html`) and the privacy policy
-(`privacy.html`). App Store Connect needs a public HTTPS URL for both, and the app itself
-has no server, so these are static pages.
+The public pages for WristPlay, an Apple Watch game hub. They are published with GitHub
+Pages from the `main` branch:
 
-## Publishing
+- <https://amgence26.github.io/wplay-site/> — the support and overview page
+- <https://amgence26.github.io/wplay-site/privacy.html> — the privacy policy
 
-1. Create a public repository named `wplay-site` under the account that owns WristPlay.
-2. Push this folder to `main`.
-3. In the repository, Settings → Pages → Source: Deploy from a branch, branch `main`,
-   folder `/ (root)`. The site is then at `https://<account>.github.io/wplay-site/`.
+App Store Connect needs a public URL for the privacy policy and for the support page, and
+the app itself has no server, so these are two static pages. The contact address on both
+of them is amgence@gmail.com.
 
-## Before publishing
+## Publishing a change
 
-Replace `replace-this-with-your-email@example.com` in both pages with a real address, and
-check the app's name in the copy: the policy and the landing page name the app, so they
-have to match whatever name is used in the App Store listing.
+Pages deploy from the `main` branch, root folder. To publish:
+
+1. Edit `index.html` or `privacy.html` and commit.
+2. `git push origin main`
+3. GitHub Pages rebuilds the site, usually within a minute.
+
+## Files
+
+- `index.html` — the support page: what the app is, how to reach support.
+- `privacy.html` — the privacy policy: the app collects no data and makes no network
+  requests.
