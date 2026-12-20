@@ -12,7 +12,7 @@ Published with GitHub Pages from the `main` branch and served at
 |---|---|
 | `index.html` | The studio site: hero, a playable Tile Merge demo, the game, the studio, support |
 | `privacy.html` | The privacy policy — the App Store privacy URL |
-| `CNAME` | Binds the site to `amgence.com` |
+| `CNAME` | Binds the site to `amgence.com` — currently removed while GitHub re-verifies the domain; it comes back once the custom domain is confirmed in Settings → Pages |
 
 ## Assets
 
