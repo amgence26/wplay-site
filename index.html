@@ -3,40 +3,471 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WristPlay — a game for your wrist</title>
-<style>
-  :root { color-scheme: dark; }
-  body { margin: 0; padding: 3rem 1.25rem; background: #0b0b0f; color: #e8e8ea;
-         font: 17px/1.65 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; }
-  main { max-width: 42rem; margin: 0 auto; }
-  h1 { font-size: 2.2rem; letter-spacing: -0.03em; margin: 0 0 .3rem; }
-  h2 { font-size: 1.1rem; margin: 2rem 0 .5rem; color: #ff9f0a; }
-  p, li { color: #c9c9ce; }
-  ul { padding-left: 1.2rem; }
-  a { color: #ff9f0a; }
-  .sub { color: #8e8e93; margin-top: 0; }
-  .pill { display: inline-block; background: #1c1c22; border: 1px solid #2c2c34; border-radius: 999px;
-          padding: .25rem .8rem; margin: .2rem .3rem .2rem 0; font-size: .9rem; color: #c9c9ce; }
-  hr { border: 0; border-top: 1px solid #26262c; margin: 2.5rem 0 1.5rem; }
-  footer { color: #6e6e73; font-size: .9rem; }
-</style>
+<title>Amgence — Games for your wrist</title>
+<meta name="description" content="Amgence is an independent game studio making small, sharp games for Apple Watch. Our first title, WristPlay, is a game hub for the wrist — and Tile Merge is the first game on it. Play it free in your browser.">
+<meta name="theme-color" content="#0A0A0C">
+<meta name="color-scheme" content="dark">
+
+<link rel="canonical" href="https://amgence.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Amgence">
+<meta property="og:title" content="Amgence — Games for your wrist">
+<meta property="og:description" content="WristPlay: a game hub for Apple Watch. Tile Merge is a swipe puzzle in three board sizes — playable right here in the browser.">
+<meta property="og:url" content="https://amgence.com/">
+<meta property="og:image" content="https://amgence.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="assets/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<script>
+/* Content is visible by default. Only when JavaScript is alive do we opt into
+   the scroll reveal, and a safety net un-hides everything if the main script
+   fails to load. */
+(function () {
+  var d = document.documentElement;
+  d.className += ' js-reveal';
+  window.setTimeout(function () {
+    if (!window.__revealReady) d.className = d.className.replace(' js-reveal', '');
+  }, 3500);
+})();
+</script>
 </head>
 <body>
-<main>
-  <h1>WristPlay</h1>
-  <p class="sub">A game hub for Apple Watch. No iPhone app, no account, no network.</p>
-  <h2>What it is</h2>
-  tile-merge puzzle you play by swiping: swipe up, down, left or right and the tiles slide,
-  tile-merge puzzle you play by swiping: swipe up, down, left or right and the tiles slide,
-  merging as they go. Three board sizes, one for each kind of wrist and free space.</p>
-  <p><span class="pill">4×4 Classic</span><span class="pill">5×5 Extended</span><span class="pill">6×6 Expert</span></p>
-  <h2>Privacy</h2>
-  <p>The app collects nothing and talks to nobody. Your scores and unfinished games stay on
-  the watch. Read the <a href="privacy.html">privacy policy</a>.</p>
-  <h2>Support</h2>
-  <p>Email: amgence@gmail.com</p>
-  <hr>
-  <footer>WristPlay is an independent project and is not affiliated with Apple Inc.</footer>
+
+<div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+<a class="skip" href="#play">Skip to the playable demo</a>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="Amgence — home">
+      <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="2" y="2" width="9" height="9" rx="2.6" fill="#F5821F"/>
+        <rect x="13" y="2" width="9" height="9" rx="2.6" fill="#F26D6D"/>
+        <rect x="2" y="13" width="9" height="9" rx="2.6" fill="#F2C230"/>
+        <rect x="13" y="13" width="9" height="9" rx="2.6" fill="#1FA39B"/>
+      </svg>
+      <span class="brand-word">AMGENCE</span>
+    </a>
+
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <a href="#play" data-nav="play">Play</a>
+      <a href="#features" data-nav="features">The game</a>
+      <a href="#studio" data-nav="studio">Studio</a>
+      <a href="#support" data-nav="support">Support</a>
+    </nav>
+
+    <div class="nav-right">
+      <a class="btn btn-ghost nav-domain" href="https://amgence.com/">amgence.com</a>
+      <button class="btn btn-solid" data-open-app>Get the app</button>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+
+    <div class="hero-copy">
+      <p class="eyebrow" data-reveal><span class="dot"></span>Independent game studio · 2026</p>
+      <h1 class="hero-title" data-reveal data-reveal-delay="60">
+        Games that belong<br><span class="grad">on your wrist.</span>
+      </h1>
+      <p class="lede" data-reveal data-reveal-delay="120">
+        Amgence is a one-desk studio making small, sharp games for hardware you already carry.
+        Our first title, <strong>WristPlay</strong>, is a game hub for Apple&nbsp;Watch — and
+        <strong>Tile&nbsp;Merge</strong> is the first game to land on it.
+      </p>
+      <div class="hero-actions" data-reveal data-reveal-delay="180">
+        <a class="btn btn-solid btn-lg" href="#play">Play Tile Merge</a>
+        <a class="btn btn-line btn-lg" href="#studio">Read the plan</a>
+      </div>
+      <ul class="hero-meta" data-reveal data-reveal-delay="240">
+        <li>watchOS 11+</li>
+        <li>No iPhone app</li>
+        <li>No network</li>
+      </ul>
+    </div>
+
+    <div class="hero-device" data-reveal data-reveal-delay="140">
+      <div class="watch" aria-hidden="true">
+        <div class="watch-crown"></div>
+        <div class="watch-side"></div>
+        <div class="watch-case">
+          <div class="watch-screen">
+            <div class="watch-top">
+              <div>
+                <p class="watch-title">Tile Merge</p>
+                <p class="watch-size" data-watch-size>4×4</p>
+              </div>
+              <div class="watch-stats">
+                <div><span>SCORE</span><b data-watch-score>0</b></div>
+                <div><span>BEST</span><b data-watch-best>0</b></div>
+              </div>
+            </div>
+            <div class="watch-board" id="watchBoard"></div>
+          </div>
+        </div>
+        <div class="watch-band watch-band-a"></div>
+        <div class="watch-band watch-band-b"></div>
+      </div>
+      <p class="device-caption">The real build, running on watchOS. <a href="#features">See the screens</a></p>
+    </div>
+
+  </div>
+
+  <div class="scroll-cue" aria-hidden="true"><span></span>scroll</div>
+</section>
+
+<!-- ============ FACT STRIP ============ -->
+<section class="strip">
+  <div class="wrap strip-inner">
+    <div class="fact" data-reveal><b>0</b><span>network requests</span></div>
+    <div class="fact" data-reveal data-reveal-delay="60"><b>3</b><span>board sizes</span></div>
+    <div class="fact" data-reveal data-reveal-delay="120"><b>152</b><span>unit tests</span></div>
+    <div class="fact" data-reveal data-reveal-delay="180"><b>watchOS 11</b><span>and later</span></div>
+    <div class="fact" data-reveal data-reveal-delay="240"><b>$1</b><span>one-off, no subscription</span></div>
+  </div>
+</section>
+
+<!-- ============ PLAY ============ -->
+<section class="section" id="play">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow" data-reveal><span class="index">01</span>Tile Merge</p>
+      <h2 data-reveal data-reveal-delay="60">The real rules, in your browser.</h2>
+      <p class="sec-lede" data-reveal data-reveal-delay="120">
+        Same engine as the watch build: slide the board, merge equal tiles, and keep going past
+        2048 until there is nowhere left to move. Nothing is uploaded, and your best score stays
+        in this browser.
+      </p>
+    </div>
+
+    <div class="play-grid">
+      <!-- board -->
+      <div class="play-main" data-reveal>
+        <div class="game-top">
+          <div class="seg" role="group" aria-label="Board size">
+            <button class="seg-btn is-active" data-size="4">4×4 <em>Classic</em></button>
+            <button class="seg-btn" data-size="5">5×5 <em>Extended</em></button>
+            <button class="seg-btn" data-size="6">6×6 <em>Expert</em></button>
+          </div>
+          <div class="score-row">
+            <div class="score-box"><span>SCORE</span><b id="scoreVal">0</b></div>
+            <div class="score-box"><span>BEST</span><b id="bestVal">0</b></div>
+            <div class="score-box"><span>TARGET</span><b>2048</b></div>
+          </div>
+        </div>
+
+        <div class="board-shell">
+          <div class="board" id="board" style="--cols:4">
+            <div class="board-bg" id="boardBg"></div>
+            <div class="board-tiles" id="boardTiles"></div>
+          </div>
+
+          <div class="board-overlay" id="boardOverlay" hidden>
+            <div class="overlay-card">
+              <p class="overlay-kicker" id="overlayKicker">Game over</p>
+              <p class="overlay-score" id="overlayScore">0</p>
+              <button class="btn btn-solid" data-new-game>New game</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="game-bottom">
+          <div class="game-actions">
+            <button class="btn btn-line" data-undo title="Undo (U)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>
+              Undo <span class="kbd">U</span>
+            </button>
+            <button class="btn btn-line" data-new-game>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              New game
+            </button>
+          </div>
+          <p class="hint"><span class="kbd">↑</span><span class="kbd">↓</span><span class="kbd">←</span><span class="kbd">→</span> or <span class="kbd">W</span><span class="kbd">A</span><span class="kbd">S</span><span class="kbd">D</span> to move · swipe on touch</p>
+        </div>
+      </div>
+
+      <!-- dpad -->
+      <div class="play-side" data-reveal data-reveal-delay="80">
+        <div class="dpad" aria-label="Move controls">
+          <button class="dpad-btn dpad-up" data-move="up" aria-label="Move up">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
+          </button>
+          <button class="dpad-btn dpad-left" data-move="left" aria-label="Move left">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+          </button>
+          <span class="dpad-mid" aria-hidden="true"></span>
+          <button class="dpad-btn dpad-right" data-move="right" aria-label="Move right">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+          </button>
+          <button class="dpad-btn dpad-down" data-move="down" aria-label="Move down">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+        </div>
+        <div class="play-note">
+          <p class="note-title">How it plays</p>
+          <ol class="note-list">
+            <li><b>Slide.</b> Every tile moves as far as it can in one direction.</li>
+            <li><b>Merge.</b> Two equal tiles become one worth double, and the score follows.</li>
+            <li><b>Repeat.</b> A new tile drops in after every valid move.</li>
+            <li><b>Undo.</b> Five moves of regret, if you want them.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section class="section section-alt" id="features">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow" data-reveal><span class="index">02</span>The build</p>
+      <h2 data-reveal data-reveal-delay="60">Designed for the smallest screen you own.</h2>
+      <p class="sec-lede" data-reveal data-reveal-delay="120">
+        A watch game has no room for clutter, no room for a network call, and no room for a
+        tutorial you did not ask for. Tile Merge is built inside those limits.
+      </p>
+    </div>
+
+    <div class="feat-layout">
+      <div class="feat-list">
+        <article class="feat" data-reveal>
+          <span class="feat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></span>
+          <div><h3>Watch-only by design</h3><p>No iPhone companion, no account, no sign-in, no onboarding. The watch is the entire product.</p></div>
+        </article>
+        <article class="feat" data-reveal data-reveal-delay="60">
+          <span class="feat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8.6 8 9 4.6-.4 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <div><h3>Offline by construction</h3><p>No analytics, no advertising, no third-party SDKs — and not a single network request. Scores never leave the watch.</p></div>
+        </article>
+        <article class="feat" data-reveal data-reveal-delay="120">
+          <span class="feat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg></span>
+          <div><h3>Three boards, three records</h3><p>4×4 Classic for a quick round, 5×5 Extended for more room, 6×6 Expert for a long game — each keeps its own best score.</p></div>
+        </article>
+        <article class="feat" data-reveal data-reveal-delay="180">
+          <span class="feat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg></span>
+          <div><h3>Games save themselves</h3><p>Progress is written after every move. Leave the game, come back later, and the same board is waiting.</p></div>
+        </article>
+        <article class="feat" data-reveal data-reveal-delay="240">
+          <span class="feat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span>
+          <div><h3>Undo, up to five moves</h3><p>Changed your mind? Take it back five times over. The score follows the board back with it.</p></div>
+        </article>
+        <article class="feat" data-reveal data-reveal-delay="300">
+          <span class="feat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13H11l-1 9 8.5-11H12l1-9Z"/></svg></span>
+          <div><h3>Haptics with a vocabulary</h3><p>A tap for a move, a buzz for a merge, and a third pattern when you reach the target tile.</p></div>
+        </article>
+      </div>
+
+      <div class="shots" data-reveal data-reveal-delay="120">
+        <figure class="shot">
+          <div class="shot-device"><img src="assets/shot-play.png" alt="WristPlay showing the Tile Merge board on an Apple Watch" width="416" height="496" loading="lazy"></div>
+          <figcaption>The board — swipe to slide, tap to merge.</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="shot-device"><img src="assets/shot-hub.png" alt="The WristPlay Game Hub on an Apple Watch" width="416" height="496" loading="lazy"></div>
+          <figcaption>The hub — every installed game, one list.</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="shot-device"><img src="assets/shot-results.png" alt="The Tile Merge results screen on an Apple Watch" width="416" height="496" loading="lazy"></div>
+          <figcaption>Results — score, best, and what comes next.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STUDIO ============ -->
+<section class="section" id="studio">
+  <div class="wrap studio-grid">
+    <div class="studio-copy">
+      <p class="eyebrow" data-reveal><span class="index">03</span>The studio</p>
+      <h2 data-reveal data-reveal-delay="60">Amgence</h2>
+      <p class="studio-lede" data-reveal data-reveal-delay="120">
+        We are a small independent studio. We like small screens, offline play, and software
+        that asks for nothing. There is no grand roadmap for a studio the size of a desk —
+        there is a list, and we work down it.
+      </p>
+      <ul class="principles" data-reveal data-reveal-delay="180">
+        <li><span>01</span><div><b>Ship small</b><p>One game, one screen, finished properly. Then the next one.</p></div></li>
+        <li><span>02</span><div><b>Stay offline</b><p>If a feature needs a server, the feature is not ready yet.</p></div></li>
+        <li><span>03</span><div><b>Respect the wrist</b><p>Every action must work with one thumb, in motion, in two seconds.</p></div></li>
+      </ul>
+    </div>
+
+    <div class="roadmap" data-reveal data-reveal-delay="140">
+      <p class="roadmap-title">Where things stand</p>
+      <ol class="timeline">
+        <li class="tl-item is-done">
+          <span class="tl-dot"></span>
+          <div class="tl-body">
+            <p class="tl-status">Shipped</p>
+            <h3>Tile Merge, playable</h3>
+            <p>4×4, 5×5 and 6×6 boards from one engine. Undo, haptics, per-size records, offline saves — 152 unit tests and 8 end-to-end UI tests behind it.</p>
+          </div>
+        </li>
+        <li class="tl-item is-now">
+          <span class="tl-dot"></span>
+          <div class="tl-body">
+            <p class="tl-status">Now</p>
+            <h3>App Store submission</h3>
+            <p>watchOS 11 and later, a one-off $1.00 download (₹99 in India). No subscription, no in-app purchase, no advertising.</p>
+          </div>
+        </li>
+        <li class="tl-item is-next">
+          <span class="tl-dot"></span>
+          <div class="tl-body">
+            <p class="tl-status">Next</p>
+            <h3>A second game on the hub</h3>
+            <p>The hub is a platform: new games plug in as modules without touching the shell. WristPlay is the first of them.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SUPPORT ============ -->
+<section class="section section-alt" id="support">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow" data-reveal><span class="index">04</span>Support</p>
+      <h2 data-reveal data-reveal-delay="60">Questions, answered.</h2>
+    </div>
+
+    <div class="faq-layout">
+      <div class="faq" data-reveal>
+        <details class="qa" open>
+          <summary>Is there an iPhone app?<span class="qa-mark" aria-hidden="true"></span></summary>
+          <div class="qa-body"><p>No, and that is deliberate. WristPlay is watch-only: there is no companion app to install, no account to create and nothing to sign in to. The watch is the whole product.</p></div>
+        </details>
+        <details class="qa">
+          <summary>Does it need an internet connection?<span class="qa-mark" aria-hidden="true"></span></summary>
+          <div class="qa-body"><p>No. The app makes no network requests of any kind — no analytics, no advertising, no third-party SDKs. Your best scores and unfinished games are written to the watch's own storage and stay there.</p></div>
+        </details>
+        <details class="qa">
+          <summary>Which Apple Watches can run it?<span class="qa-mark" aria-hidden="true"></span></summary>
+          <div class="qa-body"><p>Anything running watchOS 11 or later: Series 6 and later, SE (2nd generation) and later, and every Ultra. There is no iPhone requirement, because there is no iPhone app.</p></div>
+        </details>
+        <details class="qa">
+          <summary>How much does it cost?<span class="qa-mark" aria-hidden="true"></span></summary>
+          <div class="qa-body"><p>A one-off $1.00 in the US, ₹99 in India, converted by Apple elsewhere. No subscription, no in-app purchases and no advertising — which is also why the free demo on this page is the real thing, not a limited trial.</p></div>
+        </details>
+        <details class="qa">
+          <summary>What happens to my data when I delete the app?<span class="qa-mark" aria-hidden="true"></span></summary>
+          <div class="qa-body"><p>It goes. Scores and saved games live only in the watch's local storage, so removing the app removes them. You can also clear them without deleting the app, from Settings → Reset High Scores.</p></div>
+        </details>
+        <details class="qa">
+          <summary>Is Amgence connected to Apple?<span class="qa-mark" aria-hidden="true"></span></summary>
+          <div class="qa-body"><p>No. Amgence and WristPlay are independent projects. They are not affiliated with, endorsed by or sponsored by Apple Inc. Apple, iPhone, Apple Watch and watchOS are trademarks of Apple Inc.</p></div>
+        </details>
+      </div>
+
+      <aside class="contact-card" data-reveal data-reveal-delay="120">
+        <p class="contact-kicker">Still stuck?</p>
+        <h3>Talk to a human.</h3>
+        <p class="contact-body">One person reads every message. We reply to bug reports with a fix plan, not a form letter.</p>
+        <a class="contact-mail" href="mailto:amgence@gmail.com">amgence@gmail.com</a>
+        <button class="btn btn-line btn-block" data-copy="amgence@gmail.com" data-copy-label="Copy address">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.4"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span data-copy-text>Copy address</span>
+        </button>
+        <p class="contact-meta">Privacy policy: <a href="privacy.html">privacy.html</a> · <a href="https://amgence.com/">amgence.com</a></p>
+      </aside>
+    </div>
+  </div>
+</section>
+
 </main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="brand" href="#top">
+          <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2" y="2" width="9" height="9" rx="2.6" fill="#F5821F"/>
+            <rect x="13" y="2" width="9" height="9" rx="2.6" fill="#F26D6D"/>
+            <rect x="2" y="13" width="9" height="9" rx="2.6" fill="#F2C230"/>
+            <rect x="13" y="13" width="9" height="9" rx="2.6" fill="#1FA39B"/>
+          </svg>
+          <span class="brand-word">AMGENCE</span>
+        </a>
+        <p class="foot-tag">Games for your wrist.<br>Made in a small room.</p>
+      </div>
+
+      <div class="foot-cols">
+        <div class="foot-col">
+          <p class="foot-head">The game</p>
+          <a href="#play">Play in browser</a>
+          <a href="#features">Tile Merge</a>
+          <a href="#studio">Roadmap</a>
+        </div>
+        <div class="foot-col">
+          <p class="foot-head">Studio</p>
+          <a href="#studio">About Amgence</a>
+          <a href="#support">Support</a>
+          <a href="privacy.html">Privacy policy</a>
+        </div>
+        <div class="foot-col">
+          <p class="foot-head">Elsewhere</p>
+          <a href="https://amgence.com/">amgence.com</a>
+          <a href="mailto:amgence@gmail.com">amgence@gmail.com</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <p>© 2026 Amgence · Amanjit Brar. WristPlay is a paid download with no subscription and no in-app purchases.</p>
+      <p class="foot-legal">Amgence and WristPlay are independent projects and are not affiliated with, endorsed by or sponsored by Apple Inc. Apple, iPhone, Apple Watch, watchOS and Apple&nbsp;Watch&nbsp;Screenshots are trademarks of Apple Inc.</p>
+      <a class="to-top" href="#top" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ MODAL ============ -->
+<div class="modal" id="appModal" hidden>
+  <div class="modal-backdrop" data-close-app></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-x" data-close-app aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <p class="modal-kicker">WristPlay for Apple Watch</p>
+    <h3 id="modalTitle">It ships as a one-off $1.00 download.</h3>
+    <p class="modal-body">
+      ₹99 in India, converted by Apple everywhere else. No subscription, no in-app purchases,
+      no advertising — and no network requests, so it keeps working on a plane, a train, or a
+      watch with no signal.
+    </p>
+    <ul class="modal-list">
+      <li><span>Requires</span><b>watchOS 11 or later</b></li>
+      <li><span>iPhone app</span><b>None — watch-only</b></li>
+      <li><span>Data collected</span><b>None</b></li>
+    </ul>
+    <div class="modal-actions">
+      <a class="btn btn-solid" href="mailto:amgence@gmail.com?subject=WristPlay%20on%20the%20App%20Store">Notify me</a>
+      <button class="btn btn-line" data-close-app>Not now</button>
+    </div>
+    <p class="modal-foot">Questions? <a href="mailto:amgence@gmail.com">amgence@gmail.com</a></p>
+  </div>
+</div>
+
+<script src="assets/game.js"></script>
+<script src="assets/site.js"></script>
 </body>
 </html>
